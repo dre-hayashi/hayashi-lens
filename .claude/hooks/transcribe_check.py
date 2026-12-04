@@ -89,16 +89,22 @@ def main():
         # （既にある重なりは docs/skill_provenance.md の未処理の列で追う）
         d = subprocess.run(['git','diff','HEAD','--unified=0','--','.claude/skills/hayashi-lens'],capture_output=True,text=True,cwd=root).stdout
         sents, had, cur = [], set(), None
+        oldq = {}  # ファイルごとに、HEAD の時点で既に重なっていた本人の言葉
         for line in d.splitlines():
             if line.startswith('+++ b/'):
                 cur = line[6:]
                 old = subprocess.run(['git','show','HEAD:'+cur],capture_output=True,text=True,cwd=root).stdout
                 had = {norm(x) for x in sentences(old)}
+                oldq[cur] = {h[3] for h in check([(cur, x) for x in sentences(old)], qs, ok)}
             elif line.startswith('+') and not line.startswith('+++'):
                 for s in sentences(line[1:]):
                     if norm(s) not in had:
                         sents.append((cur or '追加行', s))
     hits = check(sents, qs, ok)
+    if mode != 'scan':
+        # 2026-12-04（本人「直して良し」）：既にあった文の言い方だけを直したとき、同じ本人の言葉との重なりが HEAD の同じファイルに既にあれば、新しい書き写しとして数えない
+        # （既にある重なりは docs/skill_provenance.md の未処理の列で追う、という上の方針のとおり）。新しく足した文への照合は変えていない
+        hits = [h for h in hits if h[3] not in oldq.get(h[0], set())]
     for where, s, r, q in hits:
         print(f'[{where}] 重なり {r:.0%}\n  スキル: {s[:110]}\n  本人の言葉: {q[:110]}')
     print(f'照合した言葉 {len(qs)} 件、照合した文 {len(sents)} 件、重なり {len(hits)} 件', file=sys.stderr)
