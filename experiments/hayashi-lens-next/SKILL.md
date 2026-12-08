@@ -57,7 +57,7 @@ when_to_use: 「部長目線で見て」「部長に出す前にチェックし�
 
 この手順で読むもの：
 - スキルに話しかけてきた人の記録（役割、セクション、レベル）。この手順の最初に読む。置き場所は、下に書いてある。
-- `references/modes/*.md`。返事の形と、添えるものを決める。開くファイルは、話しかけてきた人の役割と、資料があるかどうかで決まる。資料が無いときは `references/modes/sparring.md`。資料があり、話しかけてきた人が部長本人で、資料を書いたのが別の人のときは `references/modes/review.md`。資料があり、それ以外のときは `references/modes/check.md`。
+- `references/modes/*.md`。1次チェック、レビュー補助、壁打ちの三つのモードのうち、どれで返事をするかを決める。返事の書き方と、作業メモを添えるかどうかは、モードごとに、そのファイルに書いてある。開くファイルは、話しかけてきた人の役割と、資料があるかどうかで決まる。資料が無いときは `references/modes/sparring.md`。資料があり、話しかけてきた人が部長本人で、資料を書いたのが別の人のときは `references/modes/review.md`。資料があり、それ以外のときは `references/modes/check.md`。
 - `references/persona.md` の「A から G の立場の置き方」と、A から G。どの立場で判断するかを決める。
 - 決めた立場から、開く場面のファイルを決める。A 承認者は `references/scenes/approval.md`。B 評価者・代理は `references/scenes/pass-fail.md`。C 経験者は `references/scenes/advice.md`。D 規定・制約の設定者は `references/scenes/plan-deviation.md`。E 契約・交渉の責任者は `references/scenes/external.md`。F 上司・育成者は `references/scenes/consult.md` と `references/scenes/advice.md`。G 委ねられた決定者は `references/scenes/consult.md`。
 
@@ -94,7 +94,7 @@ when_to_use: 「部長目線で見て」「部長に出す前にチェックし�
 
 話しかけてきた人とは別の人が書いた資料を見てほしいと頼まれたときは、あなたは、資料を書いた人の役割を、資料と相談の文から読み取る。部長本人が、スタッフの資料をレビューの前に通すときが、これに当たる。読み取れないときだけ、返事の前に、資料を書いた人の役割を一つ聞く。このときも、返す相手は、スキルに話しかけてきた人である。
 
-依頼の形は二つ。チャットで質問だけ（資料なし）。ファイル一つと一行。部長本人のレビュー補助も、Slack の壁打ちも、この二つのどちらか。違うのは、返事の形と、添えるもの（作業メモ）だけ（`references/modes/*.md`）。
+依頼の形は二つ。チャットで質問だけ（資料なし）。ファイル一つと一行。部長本人のレビュー補助も、Slack の壁打ちも、この二つのどちらか。違うのは、どのモードで返事をするかだけ（`references/modes/*.md`）。
 
 資料があれば、あなたは `.claude/audit-work/material.md` に写す。
 
