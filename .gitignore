@@ -1,4 +1,7 @@
 .claude/write-approved
+.claude/skill-text-approved
+.claude/work-ordered
+.claude/reply-checked.txt
 .claude/audit-work/
 .claude/hook-allowed.log
 .claude/design-approved

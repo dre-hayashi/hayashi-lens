@@ -47,6 +47,24 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gate-transcribe.sh"
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gate-skill-text.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gate-agent.sh"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -60,6 +78,10 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/audit-output.sh",
             "timeout": 420
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/reply-checked.sh"
           }
         ]
       }
